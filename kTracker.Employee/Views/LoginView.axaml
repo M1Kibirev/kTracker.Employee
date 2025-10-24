@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:kTracker.Employee.ViewModels"
+             mc:Ignorable="d"
+			 Design.Width="500"
+			 Design.Height="1000"
+             x:Class="kTracker.Employee.Views.LoginView"
+			 x:DataType="vm:MainViewModel"
+			 Background="Black">
+	<Grid>
+		<Grid Opacity="0.2">
+			<Image Source="/Assets/background.png"
+				   Stretch="UniformToFill"
+				   HorizontalAlignment="Stretch"
+				   VerticalAlignment="Stretch"/>
+		</Grid>
+		
+		<StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="5"
+					Width="300"
+					Background="Transparent">
+
+			<TextBox Watermark="Логин"
+                     Text="{Binding Username}"/>
+
+			<TextBox Watermark="Пароль"
+                     PasswordChar="*"
+                     Text="{Binding Password}"/>
+
+			<Button Content="Войти"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding LoginCommand}"
+                    HorizontalAlignment="Stretch"
+                    Background="#1b232a"/>
+
+			<TextBlock Foreground="Crimson"
+                       Text="{Binding ErrorMessage}"
+                       HorizontalAlignment="Center"/>
+			
+			<Border Height="50"/>
+		</StackPanel>
+	</Grid>
+</UserControl>

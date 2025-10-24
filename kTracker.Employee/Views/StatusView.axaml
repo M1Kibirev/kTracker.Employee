@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:kTracker.Employee.ViewModels"
+             mc:Ignorable="d"
+			 Design.Width="500"
+			 Design.Height="1000"
+             x:Class="kTracker.Employee.Views.StatusView"
+			 x:DataType="vm:StatusViewModel"
+			 Background="Black">
+	<Grid>
+		<Grid Opacity="0.2">
+			<Image Source="/Assets/background.png"
+				   Stretch="UniformToFill"
+				   HorizontalAlignment="Stretch"
+				   VerticalAlignment="Stretch"/>
+		</Grid>
+		
+		<StackPanel HorizontalAlignment="Center"
+					VerticalAlignment="Center"
+					Spacing="5"
+					Width="300"
+					Background="Transparent">
+			
+			<TextBlock Foreground="White"
+						Text="{Binding StatusTitle}"
+						FontSize="32"
+						HorizontalAlignment="Center"/>
+
+			<Separator Background="White" Height="1"/>
+				
+			<TextBlock Foreground="White"
+						Text="{Binding TimeRemaining}"
+						FontSize="18"
+						HorizontalAlignment="Center"/>
+
+			<DockPanel LastChildFill="False">
+				<Button Margin="5"
+						Background="Transparent"
+						DockPanel.Dock="Left"
+						Width="50"
+						Height="50"
+						Command="{Binding LogoutCommand}">
+					<Button.Content>
+						<Image Source="/Assets/logout.png"
+							   Width="25"
+							   Height="25"/>
+					</Button.Content>
+				</Button>
+				
+				<Button Margin="5"
+						Background="Transparent"
+						DockPanel.Dock="Right"
+						Width="50"
+						Height="50"
+						Command="{Binding ReloadCommand}">
+					<Button.Content>
+						<Image Source="/Assets/reload.png"
+							   Width="25"
+							   Height="25"/>
+					</Button.Content>
+				</Button>
+			</DockPanel>
+
+		</StackPanel>
+	</Grid>
+</UserControl>
